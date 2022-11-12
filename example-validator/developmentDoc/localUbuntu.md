@@ -15,7 +15,7 @@ brew install multipass
 2. Initialized Ubuntu local VM
 
 ```
-multipass launch 22.04 --name testbuild --cpus 4 --disk 20G --mem 8G
+multipass launch 22.04 --name testbuild --cpus 4 --disk 50G --mem 8G
 ```
 
 3. Enter into VM
@@ -30,13 +30,26 @@ multipass shell testbuild
 sudo adduser whatever
 ```
 
+> - after typing this command following prompts would up
+>
+> 1. passward
+> 2. repeat password
+> 3. Full name
+> 4. Room number
+> 5. Work phone
+> 6. Home phone
+> 7. Other
+> 8. Is the info correct
+
 ```
-sudo gpasswd-a whatever sudo
+sudo gpasswd -a whatever sudo
 ```
 
 ```
 su whatever
 ```
+
+> - have to type password here
 
 ## Setup
 
@@ -69,9 +82,9 @@ sh <(curl -L https://nixos.org/nix/install) --no-daemon
 5. Adding IOHK caches
 
 ```
-sudo mkdir ~/.config/nix
+mkdir -p ~/.config/nix
 echo 'substituters = https://hydra.iohk.io https://iohk.cachix.org https://cache.nixos.org/' >> ~/.config/nix/nix.conf
-echo 'trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= iohk.cachix.org-1:DpRUyj7h7V830dp/i6Nti+NEO2/nhblbov/8MW7Rqoo= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' >> ~/.config/nix/nix.conf
+sudo echo 'trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= iohk.cachix.org-1:DpRUyj7h7V830dp/i6Nti+NEO2/nhblbov/8MW7Rqoo= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' >> ~/.config/nix/nix.conf
 ```
 
 ## Installing the project
@@ -99,5 +112,8 @@ git clone https://github.com/SIDANWhatever/plutus-cborhex-automation.git
 
 ```
 cd ~/validator-endpoint/plutus-apps
+git checkout v1.0.0-alpha1
 nix-shell
 ```
+
+## Blocker here, still trying to build nix-shell on local VM
