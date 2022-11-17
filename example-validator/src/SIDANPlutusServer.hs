@@ -7,23 +7,14 @@ module SIDANPlutusServer where
 
 import           Cardano.Api                 as API
 import qualified Cardano.Api.SerialiseTextEnvelope as SAPI
-import           Cardano.Api.Shelley         (Address (..), PlutusScript (..))
-import           Cardano.Crypto.Hash.Class   (hashToBytes)
-import           Cardano.Ledger.Credential   as Ledger
-import           Cardano.Ledger.Crypto       (StandardCrypto)
-import           Cardano.Ledger.Hashes       as Hash (ScriptHash (..))
-import           Cardano.Ledger.Keys         (KeyHash (..))
+import           Cardano.Api.Shelley         (PlutusScript (..))
 import           Codec.Serialise             (serialise)
 import qualified Data.ByteString.Lazy        as LBS
 import qualified Data.ByteString.Short       as SBS
-import           Data.Maybe                  (fromMaybe)
 import           Data.Text                   (pack)
-import qualified Plutus.V1.Ledger.Credential as PlutusV1
 import qualified Plutus.V1.Ledger.Scripts    as PlutusV1
 import qualified Plutus.V2.Ledger.Api        as PlutusV2
-import           PlutusTx.Builtins.Class
 
-import           Data.Aeson       hiding (json)
 import           Web.Spock
 import           Web.Spock.Config
 import           Data.HVect       hiding (pack)
@@ -76,5 +67,3 @@ mkV2MintingPolicy :: (FromJSON a, ToJSON a) => (a -> PlutusV2.MintingPolicy) -> 
 mkV2MintingPolicy val = do
     scriptParam <- jsonBody'
     json $ pack $ show $ writeV2MintingPolicy $ val scriptParam
-
-
